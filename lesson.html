@@ -9,7 +9,7 @@
 :root{--blue:#0089cf;--deep:#00527f;--sky:#d9eaf8;--line:#9cc8e8;--ink:#17242f;--red:#d83a12;--sun:#ffee32;--peach:#fde9dc;--green:#1f7a3d}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:#fff}
-body{font-family:Cairo,"Noto Kufi Arabic",Tahoma,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M2 30l3-10L23 2l7 7-18 18z' fill='%23e4002b' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M2 30l2-6 4 4z' fill='%2317242f'/%3E%3C/svg%3E") 2 30,crosshair;transition:background .25s}
+body{font-family:Cairo,"Noto Kufi Arabic",Tahoma,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;cursor:var(--cur,crosshair);transition:background .25s}
 body.dark{background:var(--blue)}
 #stage{position:absolute;top:50%;left:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:inherit;touch-action:none}
 .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;font-size:38px;line-height:1.6;font-weight:600}
@@ -18,10 +18,18 @@ body.dark{background:var(--blue)}
 .s.in{opacity:1;transform:none}
 img{display:block;max-width:100%;pointer-events:none}
 #ink{position:absolute;inset:0;width:1920px;height:1080px;z-index:3;pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round}
-#ink .lo{stroke:#fff;stroke-width:15}
-#ink .hi{stroke:#e4002b;stroke-width:9}
 #tip{position:fixed;left:18px;bottom:68px;background:var(--ink);color:#fff;border-radius:14px;padding:.5em 1.1em;font-size:min(20px,3.6vw);font-weight:700;white-space:nowrap;z-index:6;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s;pointer-events:none}
 #tip.on{opacity:1;visibility:visible;transition:opacity .25s}
+#box{position:fixed;left:18px;bottom:68px;z-index:7;direction:ltr;background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 6px 22px rgba(0,40,80,.22);display:grid;gap:4px;cursor:default}
+#box[hidden]{display:none}
+#box div{display:flex;gap:4px}
+#box button{width:44px;height:44px;border:0;border-radius:12px;background:none;display:grid;place-items:center;cursor:pointer}
+#box button:hover{background:var(--sky)}
+#box button[aria-pressed=true]{background:var(--sky);box-shadow:inset 0 0 0 3px var(--blue)}
+#box button:focus-visible{outline:3px solid var(--ink)}
+#box i{display:block;border-radius:50%}
+#box .c i{width:26px;height:26px;box-shadow:inset 0 0 0 1.5px rgba(23,36,47,.35)}
+#box .w i{background:var(--ink)}
 b{color:var(--red);font-weight:800}
 h2{position:absolute;top:52px;right:0;height:100px;padding:0 96px 0 56px;border-radius:22px 0 0 22px;background:var(--blue);color:#fff;font-size:52px;font-weight:800;line-height:96px;white-space:nowrap}
 .in-page{position:absolute;inset:190px 96px 90px}
@@ -154,14 +162,14 @@ tbody th{font-weight:800;background:#fff8e3}
 #clay .pair svg{width:120px;margin:auto;display:block}
 
 /* الجذعية */
-#stem .fig{position:absolute;left:96px;top:46px;height:985px}
+#stem .fig{position:absolute;left:110px;top:36px;height:950px}
 #stem .side{position:absolute;right:96px;top:210px;width:830px}
 #stem ul{list-style:none;display:grid;gap:22px;margin-top:34px}
 #stem li{font-size:50px;font-weight:800;line-height:1.4;background:var(--sky);border-radius:18px;padding:14px 40px}
 #traits ol{list-style:none;display:grid;gap:34px}
 #traits li{display:grid;grid-template-columns:110px 1fr;font-size:54px;font-weight:700;line-height:1.5}
 #traits li span{font-size:92px;font-weight:900;color:var(--blue);line-height:.95}
-.concl{position:absolute;bottom:0;right:-96px;left:-96px;background:var(--sky);padding:38px 96px 60px;font-size:52px;font-weight:700;line-height:1.55}
+.concl{position:absolute;bottom:0;right:-96px;left:-96px;background:var(--sky);padding:32px 96px 100px;font-size:52px;font-weight:700;line-height:1.55}
 #med ul{list-style:none;display:grid;gap:40px;margin-top:40px}
 #med li{font-size:50px;font-weight:600;line-height:1.5;padding-right:40px;border-right:8px solid var(--line)}
 #med li strong{display:block;font-size:58px;font-weight:900;color:var(--deep)}
@@ -187,15 +195,17 @@ tbody th{font-weight:800;background:#fff8e3}
 #site p{font-size:48px;font-weight:700;line-height:1.55;margin-top:34px}
 #site .url{font-size:66px;font-weight:900;color:var(--sun);direction:ltr;text-align:right;margin-top:54px;white-space:nowrap}
 
-nav{position:fixed;left:18px;bottom:14px;display:flex;gap:6px;align-items:center;direction:ltr;color:#4b5b68;opacity:.55;transition:opacity .2s;font-size:17px;font-weight:700;z-index:5}
-nav:hover,nav:focus-within{opacity:1}
-body.dark nav{color:#fff}
+nav{position:fixed;left:18px;bottom:14px;display:flex;gap:6px;align-items:center;direction:ltr;color:#4b5b68;opacity:.7;transition:opacity .2s;font-size:17px;font-weight:700;z-index:5;cursor:default}
+nav:hover,nav:focus-within,nav.busy{opacity:1}
+body.dark nav{color:#fff;filter:drop-shadow(0 1px 3px rgba(0,30,60,.7))}
 nav button{width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;border-radius:10px;display:grid;place-items:center}
 nav button:hover{background:rgba(125,160,185,.3)}
 nav button:focus-visible{outline:3px solid currentColor}
 nav [hidden]{display:none}
+nav button[aria-pressed=true]{background:var(--ink);color:#fff}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 nav output{min-width:62px;text-align:center}
+@media(max-width:480px){nav{left:4px;gap:0}nav button{width:40px}nav output{min-width:54px;font-size:15px}#box,#tip{left:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -347,7 +357,7 @@ nav output{min-width:62px;text-align:center}
 
 <section class="slide" id="euk">
   <h2>الخلية الحيوانية والخلية النباتية</h2>
-  <div class="in-page" style="top:180px;bottom:40px"><img class="wide" data-i="euk" alt="تركيب الخلية الحيوانية والخلية النباتية" style="height:850px"></div>
+  <div class="in-page" style="top:180px;bottom:40px"><img class="wide" data-i="euk" alt="تركيب الخلية الحيوانية والخلية النباتية" style="height:800px"></div>
 </section>
 
 <section class="slide" id="samediff">
@@ -525,13 +535,16 @@ nav output{min-width:62px;text-align:center}
 <svg id="ink" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
 </main>
 <p id="tip" role="status"></p>
+<div id="box" role="group" aria-label="لون القلم وسمكه" hidden><div class="c"></div><div class="w"></div></div>
 <nav>
   <button id="bn" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <output id="num"></output>
   <button id="bp" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-  <button id="bu" aria-label="تراجع عن آخر خط" title="تراجع عن آخر خط" hidden><svg viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3" transform="translate(0 -1.5)"/></svg></button>
-  <button id="bc" aria-label="مسح الرسم" title="مسح الرسم" hidden><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
   <button id="bf" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="bk" aria-label="لون القلم وسمكه" title="لون القلم وسمكه" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M5 15.500L15.500 5 18.500 8 8 18.500H5z" stroke-width="2.200"/><path id="bar" d="M4 22.300h16" stroke-width="3.400"/></svg></button>
+  <button id="be" aria-label="ممحاة: امسح خط واحد" title="ممحاة: امسح خط واحد" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><path d="M9 20l-5.500-5.500 10-10 7 7L12 20zM8.500 9.500l7 7M9 20h12" stroke-width="2.200"/></svg></button>
+  <button id="bu" aria-label="تراجع" title="تراجع" hidden><svg viewBox="0 0 24 24"><path d="M9 3.500l-5 5 5 5M4 8.500h10a6 6 0 0 1 0 12h-3"/></svg></button>
+  <button id="bc" aria-label="امسح كل الرسم" title="امسح كل الرسم" hidden><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
 </nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arr" viewBox="0 0 88 40"><path d="M84 20H10M26 5L8 20l18 15" fill="none" stroke="#0089cf" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
@@ -589,16 +602,52 @@ const groups=slides.map(sl=>{
 });
 let at=0,step=0,pen=null;
 
-// القلم: السحب يرسم، ولكل شريحة رسمها. الأبيض تحت الأحمر عشان الخط يبان على أي خلفية
-const stage=$('#stage'),mk=(t,p,c)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);if(c)e.setAttribute('class',c);return p.appendChild(e)};
-const layers=slides.map(()=>{const g=mk('g',$('#ink'));return{g,lo:mk('g',g,'lo'),hi:mk('g',g,'hi')}});
-const tools=()=>{$('#bu').hidden=$('#bc').hidden=!layers[at].hi.childElementCount};
-const undo=()=>{const l=layers[at];l.lo.lastChild?.remove();l.hi.lastChild?.remove();tools()};
-const wipe=()=>{const l=layers[at];l.lo.replaceChildren();l.hi.replaceChildren();tools()};
+// القلم: السحب يرسم، ولكل شريحة رسمها وسجل تراجعها
+const stage=$('#stage'),svg=(t,p)=>p.appendChild(document.createElementNS('http://www.w3.org/2000/svg',t));
+const layers=slides.map(()=>({g:svg('g',$('#ink')),log:[]}));
+const COLORS=[['أحمر','#e4002b'],['أزرق','#0050c8'],['أخضر','#12812f'],['أسود','#17242f'],['أصفر','#ffd800'],['أبيض','#ffffff']];
+const WIDTHS=[['رفيع جدًا',2.5],['رفيع',4.5],['متوسط',8],['عريض',15]];
+let color=COLORS[0][1],width=WIDTHS[1][1],erasing=false;
+const cursor=(d,x,y)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'>${d}</svg>`)}") ${x} ${y},crosshair`;
+function tools(){
+  const l=layers[at],has=!!l.g.childElementCount,open=!$('#box').hidden;
+  if(!has&&!pen)erasing=false;
+  $('#be').hidden=$('#bc').hidden=!has;
+  $('#bu').hidden=!l.log.length;
+  $('#be').setAttribute('aria-pressed',erasing);
+  $('#bk').setAttribute('aria-expanded',open);
+  $('#bar').style.stroke=color;
+  $('nav').classList.toggle('busy',erasing||open);
+  $$('#box button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c?b.dataset.c===color:+b.dataset.w===width));
+  document.body.style.setProperty('--cur',erasing
+    ?cursor("<path d='M12 28L3 19 19 3l10 10-15 15z' fill='#fff' stroke='#17242f' stroke-width='2.5' stroke-linejoin='round'/><path d='M12 28l-9-9 6-6 10 10-5 5z' fill='#f59aa8' stroke='#17242f' stroke-width='2.5' stroke-linejoin='round'/>",8,24)
+    :cursor(`<path d='M2 30l3-10L23 2l7 7-18 18z' fill='${color}' stroke='${color==='#ffffff'?'#17242f':'#fff'}' stroke-width='2' stroke-linejoin='round'/><path d='M2 30l2-6 4 4z' fill='#17242f'/>`,2,30));
+}
+const undo=()=>{layers[at].log.pop()?.();tools()};
+const wipe=()=>{const l=layers[at],all=[...l.g.children];if(!all.length)return;l.g.replaceChildren();l.log.push(()=>l.g.prepend(...all));tools()};
+const box=on=>{$('#box').hidden=!on;tools()};
 function stroke([x,y]){
-  const l=layers[at],a=[mk('path',l.lo),mk('path',l.hi)];let d=`M${x} ${y}`,px=x,py=y;
-  const put=t=>a.forEach(p=>p.setAttribute('d',d+t));put('h.01');tools();
-  return([x,y])=>{d+=`Q${px} ${py} ${(px+x)/2} ${(py+y)/2}`;px=x;py=y;put(`L${x} ${y}`)};
+  const l=layers[at],p=svg('path',l.g);let d=`M${x} ${y}`,px=x,py=y;
+  p.style.stroke=color;p.style.strokeWidth=width;p.pts=[[x,y]];p.w=width;
+  l.log.push(()=>p.remove());
+  const put=t=>p.setAttribute('d',d+t);put('h.01');tools();
+  return([x,y])=>{d+=`Q${px} ${py} ${(px+x)/2} ${(py+y)/2}`;px=x;py=y;p.pts.push([x,y]);put(`L${x} ${y}`)};
+}
+// الممحاة: أي خط تلمسه يتمسح كله، والسحبة الواحدة بتراجع واحد
+const far=([x,y],[a,b],[c,d])=>{const u=c-a,v=d-b,t=Math.max(0,Math.min(1,((x-a)*u+(y-b)*v)/(u*u+v*v||1)));return Math.hypot(x-a-t*u,y-b-t*v)};
+function rub(from,r,back){
+  const g=layers[at].g;
+  const go=to=>{
+    const n=Math.ceil(Math.hypot(to[0]-from[0],to[1]-from[1])/8)||1;
+    for(let i=0;i<=n;i++){
+      const q=[from[0]+(to[0]-from[0])*i/n,from[1]+(to[1]-from[1])*i/n];
+      for(const p of [...g.children])if(p.pts.some((a,j)=>far(q,a,p.pts[j+1]||a)<r+p.w/2)){
+        const after=p.nextSibling;p.remove();back.push(()=>g.insertBefore(p,after));
+      }
+    }
+    from=to;
+  };
+  go(from);return go;
 }
 function show(){
   slides.forEach((s,i)=>s.classList.toggle('on',i===at));
@@ -608,7 +657,7 @@ function show(){
   $('#num').textContent=`${at+1} / ${slides.length}`;
   try{history.replaceState(null,'','#'+(at+1))}catch{}
 }
-function go(i,s=0){pen=null;at=Math.max(0,Math.min(slides.length-1,i));step=s;show()}
+function go(i,s=0){pen=null;erasing=false;$('#box').hidden=true;at=Math.max(0,Math.min(slides.length-1,i));step=s;show()}
 function next(){if(step<groups[at].length){step++;show()}else if(at<slides.length-1)go(at+1)}
 function prev(){if(step>0){step--;show()}else if(at>0)go(at-1,groups[at-1].length)}
 function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()}
@@ -616,10 +665,11 @@ function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').st
 
 let tap=null,inked=-1e9,knows=false,tipT;
 const pos=e=>{const r=stage.getBoundingClientRect(),k=1920/r.width;return[Math.round((e.clientX-r.left)*k*10)/10,Math.round((e.clientY-r.top)*k*10)/10]};
+const reach=e=>(e.pointerType==='mouse'?7:16)*1920/stage.getBoundingClientRect().width;
 function tip(){clearTimeout(tipT);if(knows)return;tipT=setTimeout(()=>{$('#tip').textContent='دوس مرتين عشان تكمل، واسحب عشان ترسم';$('#tip').classList.add('on');tipT=setTimeout(()=>$('#tip').classList.remove('on'),2600)},520)}
 // لمستين في نفس المكان = الخطوة التالية. لمسة بعد الكتابة على طول = نقطة حرف
 function tapped(e){
-  const now=performance.now(),dot=now-inked<1200,near=dot?(e.pointerType==='mouse'?10:24):40;
+  const now=performance.now(),dot=!erasing&&now-inked<1200,near=dot?(e.pointerType==='mouse'?10:24):40;
   if(tap&&now-tap.t<500&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<near){
     if(tap.dot)undo();
     tap=null;inked=-1e9;knows=true;clearTimeout(tipT);$('#tip').classList.remove('on');next();return;
@@ -628,19 +678,40 @@ function tapped(e){
   if(dot){stroke(pos(e));inked=now}else tip();
 }
 addEventListener('pointerdown',e=>{
-  if(pen||e.button||!e.isPrimary||e.target.closest?.('nav'))return;
-  pen={id:e.pointerId,x:e.clientX,y:e.clientY,from:pos(e)};
+  if(pen||e.button||!e.isPrimary||e.target.closest?.('nav,#box'))return;
+  if(!$('#box').hidden)box(false);
+  pen={id:e.pointerId,x:e.clientX,y:e.clientY,from:pos(e),off:!e.target.closest?.('#stage')};
+  if(erasing){pen.back=[];pen.add=rub(pen.from,reach(e),pen.back)}
   try{stage.setPointerCapture(e.pointerId)}catch{}
 });
 addEventListener('pointermove',e=>{
   if(!pen||e.pointerId!==pen.id)return;
-  if(!pen.add){if(Math.hypot(e.clientX-pen.x,e.clientY-pen.y)<(e.pointerType==='mouse'?5:10))return;pen.add=stroke(pen.from);tap=null}
+  const d=Math.hypot(e.clientX-pen.x,e.clientY-pen.y),far=d>=(e.pointerType==='mouse'?5:10);
+  if(far)pen.moved=true;
+  if(!pen.add){if(!far||pen.off)return;pen.add=stroke(pen.from);tap=null}
   const c=e.getCoalescedEvents?.()||[];(c.length?c:[e]).forEach(m=>pen.add(pos(m)));
 });
-const lift=e=>{if(!pen||e.pointerId!==pen.id)return;const p=pen;pen=null;if(p.add)inked=performance.now();else if(e.type==='pointerup')tapped(e)};
+function lift(e){
+  if(!pen||e.pointerId!==pen.id)return;
+  const p=pen,l=layers[at];pen=null;
+  if(p.back){
+    if(p.back.length)l.log.push(()=>p.back.reverse().forEach(f=>f()));
+    tools();
+    if(p.moved||p.back.length){tap=null;inked=-1e9;return}
+  }else if(p.add){inked=performance.now();return}
+  if(e.type==='pointerup')tapped(e);
+}
 addEventListener('pointerup',lift);addEventListener('pointercancel',lift);
+// من غيرها المتصفح بيضيّع أول ضغطة على الأزرار بعد الرسم بالصباع على طول
+stage.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 addEventListener('dragstart',e=>e.preventDefault());
 addEventListener('contextmenu',e=>{if(e.pointerType&&e.pointerType!=='mouse')e.preventDefault()});
+
+$('#box .c').innerHTML=COLORS.map(c=>`<button data-c="${c[1]}" aria-label="${c[0]}" title="${c[0]}"><i style="background:${c[1]}"></i></button>`).join('');
+$('#box .w').innerHTML=WIDTHS.map(w=>`<button data-w="${w[1]}" aria-label="${w[0]}" title="${w[0]}"><i style="width:${w[1]*1.3+2}px;height:${w[1]*1.3+2}px"></i></button>`).join('');
+$('#box').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c)color=b.dataset.c;else width=+b.dataset.w;b.blur();tools()};
+$('#bk').onclick=e=>{const was=erasing;erasing=false;box(!was&&$('#box').hidden);e.currentTarget.blur()};
+$('#be').onclick=e=>{erasing=!erasing;box(false);e.currentTarget.blur()};
 $('#bu').onclick=e=>{undo();e.currentTarget.blur()};
 $('#bc').onclick=e=>{wipe();e.currentTarget.blur()};
 $('#bn').onclick=e=>{next();e.currentTarget.blur()};
@@ -649,12 +720,13 @@ $('#bf').onclick=e=>{full();e.currentTarget.blur()};
 addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){undo();e.preventDefault();return}
   if(e.ctrlKey||e.metaKey||e.altKey)return;
-  if(document.activeElement?.closest('nav')&&(e.key==='Enter'||e.key===' '))return;
+  if(document.activeElement?.closest('nav,#box')&&(e.key==='Enter'||e.key===' '))return;
   const k=e.key;
   if(['ArrowLeft','ArrowDown','PageDown',' ','Enter'].includes(k))next();
   else if(['ArrowRight','ArrowUp','PageUp','Backspace'].includes(k))prev();
   else if(k==='Home')go(0); else if(k==='End')go(slides.length-1);
   else if(k==='Delete')wipe();
+  else if(e.code==='KeyE'){erasing=!erasing;tools()}
   else if(e.code==='KeyF')full(); else return;
   e.preventDefault();
 });
